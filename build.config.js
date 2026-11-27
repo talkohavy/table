@@ -44,7 +44,7 @@ function cleanDistDirectory() {
 
 function buildWithVite() {
   console.log(`${COLORS.green}- Step 2:${COLORS.stop} build with vite`);
-  execSync('tsc -p ./tsconfig.package.json && vite build --config vite.config.package.ts');
+  execSync('tsc -p ./tsconfig.package.json && vp build --config vite.config.package.ts');
 
   console.log(`${COLORS.green}- Step 2.1:${COLORS.stop} bundle TypeScript index.d.ts declaration file`);
   execSync('rollup -c rollup.dts.config.js');
