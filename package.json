@@ -16,17 +16,18 @@
     }
   },
   "scripts": {
-    "dev": "vite --config vite.config.webapp.ts",
+    "dev": "vp dev --config vite.config.webapp.ts",
     "clean": "rm -rf node_modules",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
     "tsc": "tsc -p tsconfig.package.json --noEmit --emitDeclarationOnly false",
-    "format-check": "prettier . --check --config .prettierrc.mjs --ignore-path .prettierignore",
-    "format": "prettier . --write --log-level silent --config .prettierrc.json --ignore-path .prettierignore",
+    "format-check": "vp fmt . --check --ignore-path .prettierignore",
+    "format": "vp fmt . --ignore-path .prettierignore",
     "test": "node --test",
     "build": "node build.config.js",
-    "build:webapp": "vite build --config vite.config.webapp.ts",
-    "preview": "vite preview --config vite.config.webapp.ts"
+    "build:webapp": "vp build --config vite.config.webapp.ts",
+    "preview": "vp preview --config vite.config.webapp.ts",
+    "prepare": "vp config"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
@@ -53,22 +54,16 @@
     "react-virtual": "^2.10.4"
   },
   "devDependencies": {
-    "@eslint/js": "^9.26.0",
-    "@types/node": "^22.5.4",
+    "@types/node": "^22.20.7",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react-swc": "^3.7.0",
+    "@vitejs/plugin-react-swc": "^4.3.3",
     "autoprefixer": "^10.4.20",
-    "eslint": "^9.26.0",
-    "eslint-plugin-perfectionist": "^4.12.3",
     "eslint-plugin-react-compiler": "19.1.0-rc.1",
-    "eslint-plugin-react-hooks": "5.1.0-rc-fb9a90fa48-20240614",
-    "eslint-plugin-react-refresh": "^0.4.11",
     "glob": "^11.0.0",
     "globals": "^15.9.0",
     "highlight.js": "^11.11.1",
     "postcss": "^8.4.47",
-    "prettier": "^3.3.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",
@@ -78,9 +73,9 @@
     "tailwind-merge": "^3.3.0",
     "tailwindcss": "^3.4.12",
     "typescript": "~5.8.3",
-    "typescript-eslint": "^8.32.0",
-    "vite": "^6.3.5",
-    "vite-plugin-lib-inject-css": "^2.1.1"
+    "vite": "catalog:",
+    "vite-plugin-lib-inject-css": "^2.1.1",
+    "vite-plus": "catalog:"
   },
   "homepage": "https://talkohavy.github.io/table/"
 }
